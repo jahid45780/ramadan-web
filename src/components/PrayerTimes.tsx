@@ -3,31 +3,47 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { useGeolocation } from "@/hooks/useGeolocation";
 
+// Full timings interface (can add more if needed)
 interface Timings {
   Fajr: string;
+  Dhuhr?: string;
+  Asr?: string;
   Maghrib: string;
+  Isha?: string;
 }
 
 export default function PrayerTimes() {
   const { location, error } = useGeolocation();
   const [timings, setTimings] = useState<Timings | null>(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!location) return;
 
-    axios
-      .get(
-        `https://api.aladhan.com/v1/timingsByCity?city=${location.city}&country=${location.country}&method=1`
-      )
-      .then((res) => setTimings(res.data.data.timings))
-      .catch((err) => console.error(err));
+    const fetchTimings = async () => {
+      setLoading(true);
+      try {
+        const res = await axios.get(
+          `https://api.aladhan.com/v1/timingsByCity?city=${location.city}&country=${location.country}&method=1`
+        );
+        setTimings(res.data.data.timings);
+      } catch (err) {
+        console.error("Error fetching prayer times:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTimings();
   }, [location]);
 
-  if (error)
+  if (error) {
     return <p className="text-red-500 text-center mt-4">{error}</p>;
+  }
 
-  if (!timings)
+  if (loading || !timings) {
     return <p className="text-center mt-4 text-gray-200">Detecting your location...</p>;
+  }
 
   return (
     <Card className="bg-gradient-to-br from-green-800 via-emerald-900 to-black text-white rounded-3xl shadow-2xl max-w-md mx-auto p-1 overflow-hidden">

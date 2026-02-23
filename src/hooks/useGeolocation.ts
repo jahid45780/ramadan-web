@@ -42,7 +42,7 @@ export function useGeolocation() {
         }
       },
       () => {
-        setError("Permission denied");
+        setError("Permission denied plz on your location");
       }
     );
   }, []);

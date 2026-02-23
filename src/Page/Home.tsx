@@ -37,7 +37,7 @@ export default function Home() {
               <CountdownTimer timings={timings} />
             </div>
             <div className="flex-1">
-              <PrayerTimes timings={timings} />
+              <PrayerTimes />
             </div>
           </>
         ) : (
