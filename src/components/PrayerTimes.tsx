@@ -19,23 +19,48 @@ export default function PrayerTimes() {
       .get(
         `https://api.aladhan.com/v1/timingsByCity?city=${location.city}&country=${location.country}&method=1`
       )
-      .then((res) => setTimings(res.data.data.timings));
+      .then((res) => setTimings(res.data.data.timings))
+      .catch((err) => console.error(err));
   }, [location]);
 
   if (error)
-    return <p className="text-red-500 text-center">{error}</p>;
+    return <p className="text-red-500 text-center mt-4">{error}</p>;
 
   if (!timings)
-    return <p className="text-center">Detecting your location...</p>;
+    return <p className="text-center mt-4 text-gray-200">Detecting your location...</p>;
 
   return (
-    <Card className="bg-emerald-900 text-white">
-      <CardContent className="p-6 space-y-2 text-center">
-        <h2 className="text-xl font-bold">
+    <Card className="bg-gradient-to-br from-green-800 via-emerald-900 to-black text-white rounded-3xl shadow-2xl max-w-md mx-auto p-1 overflow-hidden">
+      <CardContent className="flex flex-col space-y-6 items-center justify-center p-6">
+        
+        {/* Location */}
+        <h2 className="text-center text-2xl sm:text-3xl font-bold tracking-wide">
           📍 {location?.city}, {location?.country}
         </h2>
-        <p>🌅 Sehri (Fajr): {timings.Fajr}</p>
-        <p>🌇 Iftar (Maghrib): {timings.Maghrib}</p>
+
+        {/* Sehri / Iftar Times */}
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-6 text-center">
+          
+          {/* Sehri */}
+          <div className="bg-yellow-400 bg-opacity-20 p-4 rounded-2xl shadow-lg flex flex-col items-center justify-center hover:bg-yellow-500 hover:bg-opacity-30 transition">
+            <span className="text-2xl sm:text-3xl font-bold">🌅</span>
+            <p className="mt-2 text-lg sm:text-xl font-semibold">Sehri (Fajr)</p>
+            <p className="mt-1 text-sm sm:text-base">{timings.Fajr}</p>
+          </div>
+
+          {/* Iftar */}
+          <div className="bg-yellow-400 bg-opacity-20 p-4 rounded-2xl shadow-lg flex flex-col items-center justify-center hover:bg-yellow-500 hover:bg-opacity-30 transition">
+            <span className="text-2xl sm:text-3xl font-bold">🌇</span>
+            <p className="mt-2 text-lg sm:text-xl font-semibold">Iftar (Maghrib)</p>
+            <p className="mt-1 text-sm sm:text-base">{timings.Maghrib}</p>
+          </div>
+
+        </div>
+
+        {/* Optional Footer */}
+        <p className="mt-4 text-sm sm:text-base text-gray-300 text-center">
+          May Allah accept your fasts and prayers! 🌙✨
+        </p>
       </CardContent>
     </Card>
   );
